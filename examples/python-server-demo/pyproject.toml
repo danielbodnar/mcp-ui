@@ -25,6 +25,14 @@ build-backend = "hatchling.build"
 [tool.hatch.metadata]
 allow-direct-references = true
 
+[tool.uv]
+override-dependencies = [
+    # socket-patch hosted: pins a patched transitive dependency; rollback removes it
+    "anyio==4.10.0",
+    # socket-patch hosted: pins a patched transitive dependency; rollback removes it
+    "certifi==2025.8.3",
+]
+
 [dependency-groups]
 dev = [
     "pytest>=7.0.0",
@@ -33,6 +41,8 @@ dev = [
 
 [tool.uv.sources]
 mcp-ui-server = { path = "../../sdks/python/server" }
+anyio = { url = "https://patch.socket.dev/patch/pypi/anyio/4.10.0/36c11f3b-b61f-4abc-ac4c-e3d82f72ba74/6bfceb6c-76a7-4e1d-ae30-04a7e185fa2c/anyio-4.10.0-py3-none-any.whl" }
+certifi = { url = "https://patch.socket.dev/patch/pypi/certifi/2025.8.3/e52ec811-c53c-40ca-962f-a4138baed669/e2d8ece5-0829-43f1-b10e-6394a242de50/certifi-2025.8.3-py3-none-any.whl" }
 
 [project.scripts]
 python-server-demo = "python_server_demo:main"
