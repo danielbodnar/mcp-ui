@@ -3,3 +3,4 @@ packages:
   - 'sdks/typescript/*'
   - 'examples/*'
   - 'docs'
+trustLockfile: true
